@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>精读：Securing persistent agents like OpenClaw at OpenAI</title>
+<style>
+  :root {
+    --bg: #f4f1eb;
+    --bg-elev: #fffdf8;
+    --ink: #1c1917;
+    --muted: #5e584f;
+    --line: #e4ddd2;
+    --accent: #163a4a;
+    --accent-soft: #e7eef1;
+    --link: #14526a;
+    --code-bg: #1b1f24;
+    --code-fg: #e6edf3;
+    --code-bar: #252a31;
+    --shadow: 0 1px 2px rgba(28,25,23,.06), 0 8px 24px rgba(28,25,23,.05);
+    --tag-oa-bg: #e8eef6;
+    --tag-oa-fg: #1e3a5f;
+    --tag-promo-bg: #fde8d0;
+    --tag-promo-fg: #7c2d12;
+    --tag-view-bg: #eee8fa;
+    --tag-view-fg: #4c1d95;
+    --tag-mine-bg: #ffe8d6;
+    --tag-mine-fg: #9a3412;
+    --ok: #14532d;
+    --warn-bg: #fff6e8;
+    --radius: 14px;
+    --max: 42rem;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121416;
+      --bg-elev: #1b1e23;
+      --ink: #ece8e1;
+      --muted: #a8a29a;
+      --line: #2d3238;
+      --accent: #9ec9d6;
+      --accent-soft: #24343a;
+      --link: #8ec5d6;
+      --code-bg: #0d0f12;
+      --code-fg: #e6edf3;
+      --code-bar: #1a1e24;
+      --shadow: 0 1px 2px rgba(0,0,0,.35);
+      --tag-oa-bg: #1c2a3d;
+      --tag-oa-fg: #c5d4ee;
+      --tag-promo-bg: #3a2a16;
+      --tag-promo-fg: #f3c89a;
+      --tag-view-bg: #2a2240;
+      --tag-view-fg: #d4c4f5;
+      --tag-mine-bg: #3a2416;
+      --tag-mine-fg: #f0b894;
+      --ok: #86efac;
+      --warn-bg: #2a2318;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", system-ui, sans-serif;
+    font-size: 16.5px;
+    line-height: 1.75;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    padding: 0 0 4rem;
+    padding-left: max(1.1rem, env(safe-area-inset-left));
+    padding-right: max(1.1rem, env(safe-area-inset-right));
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; }
+  a { color: var(--link); text-underline-offset: 0.18em; }
+  a:hover { text-decoration-thickness: 2px; }
+  header.top {
+    padding: 1.5rem 0 1.15rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .kicker {
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    font-weight: 600;
+    margin: 0 0 0.55rem;
+  }
+  h1 {
+    font-size: 1.45rem;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.7rem;
+    font-weight: 720;
+  }
+  .orig-title {
+    font-size: 0.92rem;
+    color: var(--muted);
+    margin: 0 0 0.85rem;
+    line-height: 1.5;
+  }
+  .meta {
+    font-size: 0.86rem;
+    color: var(--muted);
+    margin: 0 0 0.35rem;
+  }
+  .legend {
+    margin-top: 1rem;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 0.9rem 1rem;
+    box-shadow: var(--shadow);
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .legend strong { color: var(--ink); font-weight: 650; }
+  .legend p { margin: 0 0 0.45rem; }
+  .legend p:last-child { margin: 0; }
+  nav.toc {
+    margin: 1.15rem 0 0;
+    padding: 0.85rem 1rem;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  nav.toc h2 {
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 0.4rem;
+    font-weight: 650;
+  }
+  nav.toc ol {
+    margin: 0;
+    padding: 0 0 0 1.15rem;
+    font-size: 0.92rem;
+  }
+  nav.toc li { margin: 0.15rem 0; }
+  h2 {
+    font-size: 1.2rem;
+    line-height: 1.35;
+    margin: 2.1rem 0 0.7rem;
+    letter-spacing: -0.02em;
+    scroll-margin-top: 0.8rem;
+  }
+  h3 {
+    font-size: 1.02rem;
+    margin: 1.4rem 0 0.5rem;
+    scroll-margin-top: 0.8rem;
+  }
+  p { margin: 0.7rem 0; overflow-wrap: anywhere; }
+  ul, ol { margin: 0.45rem 0 0.8rem; padding-left: 1.25rem; }
+  li { margin: 0.28rem 0; overflow-wrap: anywhere; }
+  li ul { margin: 0.2rem 0 0.4rem; }
+  .tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    padding: 0.12rem 0.42rem;
+    border-radius: 999px;
+    vertical-align: 0.12em;
+    white-space: nowrap;
+  }
+  .tag-oa { background: var(--tag-oa-bg); color: var(--tag-oa-fg); }
+  .tag-promo { background: var(--tag-promo-bg); color: var(--tag-promo-fg); }
+  .tag-view { background: var(--tag-view-bg); color: var(--tag-view-fg); }
+  .tag-mine { background: var(--tag-mine-bg); color: var(--tag-mine-fg); }
+  .callout {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    margin: 0.9rem 0;
+    box-shadow: var(--shadow);
+  }
+  .callout.view { border-left-color: #7c3aed; }
+  .callout.promo { border-left-color: #c2410c; background: var(--warn-bg); }
+  .callout.mine { border-left-color: #c2410c; }
+  .callout p:first-child { margin-top: 0; }
+  .callout p:last-child { margin-bottom: 0; }
+  .quote {
+    margin: 0.9rem 0;
+    padding: 0.15rem 0 0.15rem 0.9rem;
+    border-left: 3px solid var(--line);
+    color: var(--ink);
+    font-size: 0.98rem;
+  }
+  .quote cite {
+    display: block;
+    margin-top: 0.35rem;
+    font-style: normal;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  /* Architecture diagram */
+  .arch {
+    margin: 1rem 0 1.2rem;
+    padding: 0.95rem 0.8rem 1rem;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .arch-caption {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin: 0.7rem 0 0;
+    text-align: center;
+  }
+  .arch svg { display: block; width: 100%; height: auto; }
+  .fig-note { font-size: 0.86rem; color: var(--muted); margin: 0.3rem 0 1rem; }
+  /* Code blocks */
+  .codeblock {
+    margin: 0.9rem 0 1.1rem;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--code-bg);
+    color: var(--code-fg);
+  }
+  .codeblock .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.45rem 0.7rem;
+    background: var(--code-bar);
+    color: #c5cdd6;
+    font-size: 0.78rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  .copy-btn {
+    appearance: none;
+    border: 1px solid #4a5560;
+    background: #2a3038;
+    color: #e6edf3;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    padding: 0.22rem 0.55rem;
+    cursor: pointer;
+    font-family: inherit;
+    flex-shrink: 0;
+  }
+  .copy-btn:active { transform: scale(0.98); }
+  .copy-btn.ok { background: #14532d; border-color: #166534; color: #fff; }
+  .code-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  .code-scroll pre {
+    margin: 0;
+    padding: 0.85rem 0.9rem 1rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    font-size: 12px;
+    line-height: 1.55;
+    white-space: pre;
+    tab-size: 2;
+    color: var(--code-fg);
+  }
+  .code-scroll code { font-family: inherit; font-size: inherit; }
+  .explain {
+    margin: 0 0 1.2rem;
+    padding: 0;
+    list-style: none;
+  }
+  .explain li {
+    margin: 0 0 0.7rem;
+    padding: 0.7rem 0.8rem;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .explain code, p code, li code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.84em;
+    background: var(--accent-soft);
+    padding: 0.08em 0.32em;
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+  }
+  .nowrap { white-space: nowrap; }
+  .code-hint { color: #8b949e; font-size: 0.7rem; margin-left: auto; margin-right: 0.4rem; font-family: inherit; }
+  .code-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #6b7280 var(--code-bg);
+  }
+  .code-scroll::-webkit-scrollbar { height: 6px; }
+  .code-scroll::-webkit-scrollbar-thumb { background: #6b7280; border-radius: 99px; }
+  .explain .k {
+    display: block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.78rem;
+    color: var(--accent);
+    margin-bottom: 0.2rem;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  /* Checklist */
+  .checklist {
+    list-style: none;
+    margin: 0.6rem 0 1rem;
+    padding: 0;
+  }
+  .checklist li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    margin: 0 0 0.55rem;
+    padding: 0.7rem 0.75rem;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .checklist input {
+    margin-top: 0.35rem;
+    width: 1.05rem;
+    height: 1.05rem;
+    flex-shrink: 0;
+    accent-color: #14526a;
+  }
+  .checklist label { flex: 1; cursor: pointer; }
+  footer.page {
+    margin-top: 2.4rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  .steps {
+    counter-reset: step;
+    list-style: none;
+    padding: 0;
+  }
+  .steps > li {
+    position: relative;
+    padding: 0.85rem 0.9rem 0.85rem 3rem;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin: 0 0 0.65rem;
+  }
+  .steps > li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 0.75rem;
+    top: 0.95rem;
+    width: 1.55rem;
+    height: 1.55rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  @media (prefers-color-scheme: dark) {
+    .steps > li::before { color: #121416; }
+  }
+  .grid2 {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0.7rem 0 1rem;
+  }
+  .pill {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0.7rem 0.85rem;
+  }
+  .pill b { display: block; font-size: 0.92rem; margin-bottom: 0.15rem; }
+  .pill span { font-size: 0.88rem; color: var(--muted); }
+  @media (min-width: 520px) {
+    .grid2 { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <p class="kicker">精读单页 · OpenAI 开发者博客</p>
+      <h1>常驻智能体该怎么做安全隔离</h1>
+      <p class="orig-title">原文标题：<cite>Securing persistent agents like OpenClaw at OpenAI</cite></p>
+      <p class="meta">作者：Kevin S Lin</p>
+      <p class="meta">原文页面标注日期：<span class="nowrap">2026年11月12日</span>　·　栏目：Codex</p>
+      <p class="meta">原文链接：<a href="https://developers.openai.com/blog/securing-persistent-agents-like-openclaw-at-openai" target="_blank" rel="noopener noreferrer">developers.openai.com/blog/securing-persistent-agents-like-openclaw-at-openai</a></p>
+      <div class="legend">
+        <p><strong>本页是精读，不是全文翻译。</strong>下面的标注是译者加的，用来把原文陈述、产品推广和我的判断分开。</p>
+        <p>
+          <span class="tag tag-oa">OpenAI 自述</span> 文中数字、部署规模和他们自己的说法；
+          <span class="tag tag-promo">【推广】</span> 涉及 OpenClaw Enterprise（OCE）的段落；
+          <span class="tag tag-view">我的看法</span> 我自己的判断，不是原文原话；
+          <span class="tag tag-mine">我的整理</span> 文末可照做的检查清单。
+        </p>
+        <p>未单独标注的段落，是对原文的转述。本页不编造数字或引文。</p>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="目录">
+      <h2>目录</h2>
+      <ol>
+        <li><a href="#why">为什么常驻智能体的风险不一样</a></li>
+        <li><a href="#arch">架构关系</a></li>
+        <li><a href="#s1">做法一：可信网关和不可信智能体分开</a></li>
+        <li><a href="#s2">做法二：沙箱画出硬边界（含配置原文）</a></li>
+        <li><a href="#s3">做法三：Auto-review，第二个智能体审动作</a></li>
+        <li><a href="#s4">做法四：每个智能体有独立身份</a></li>
+        <li><a href="#s5">做法五：全部留日志</a></li>
+        <li><a href="#scale">规模，以及 OCE</a></li>
+        <li><a href="#checklist">自己跑智能体可以照做的检查清单</a></li>
+        <li><a href="#view">我的看法</a></li>
+      </ol>
+    </nav>
+
+    <section id="why">
+      <h2>为什么常驻智能体的风险不一样</h2>
+      <p>文章把常驻智能体（persistent agents）和普通的 Codex 会话对照来看。普通会话通常有固定目标，并且有人在旁边把方向。常驻智能体则不同：它全天候运行，任务范围更宽，还能在没有人下令时主动行动。</p>
+      <p>传统软件的预设是：配置和代码是确定的，威胁大多来自外部攻击者。常驻智能体打破了这两点——它们可以改自己的配置，也可以为了完成目标写任意代码。文章因此把一种新的风险说得很直白：</p>
+      <blockquote class="quote">
+        Attacks come from the inside when agents take misaligned actions.
+        <cite>原文 · Securing persistent agents like OpenClaw at OpenAI</cite>
+      </blockquote>
+      <p>也就是说，智能体自己也可能做偏。威胁不一定是外面打进来的人，而可能是这个会行动、会改配置、会写代码的内部执行者。</p>
+      <p>OpenAI 说，他们已经在全公司部署常驻智能体，其中包含数百个 OpenClaw 智能体。<span class="tag tag-oa">OpenAI 自述</span></p>
+      <p>这篇文章写的，就是他们为了能这样部署而采用的一部分控制措施。</p>
+      <div class="callout view">
+        <p><span class="tag tag-view">我的看法</span> 这篇文章最值得记住的不是某一条具体配置，而是视角切换：给常驻智能体做安全，不能只防外部入侵，还要把「它可能从内部做偏」当成默认前提。</p>
+      </div>
+    </section>
+
+    <section id="arch">
+      <h2>架构关系</h2>
+      <p>后面五条做法不是互不相关的清单，而是一层套一层：网关负责可信的控制面，沙箱圈住不可信的执行，凭据代理不让密钥进到智能体眼前，审核智能体过滤动作，独立身份方便追责，日志把全过程留下。</p>
+      <div class="arch" role="img" aria-label="常驻智能体安全架构：可信网关通过远程执行连到沙箱中的不可信智能体，再连接凭据代理、审核智能体、独立身份，全部汇入日志。">
+        <svg viewBox="0 0 360 470" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <style>
+              .t { font: 600 13px -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif; fill: #1c1917; }
+              .s { font: 400 11px -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif; fill: #5e584f; }
+              .box { fill: #fffdf8; stroke: #d9d1c5; stroke-width: 1.2; }
+              .box-t { fill: #e7eef1; stroke: #163a4a; stroke-width: 1.4; }
+              .box-u { fill: #fff6e8; stroke: #9a3412; stroke-width: 1.4; }
+              .box-l { fill: #f4f1eb; stroke: #8a8378; stroke-width: 1.2; }
+              .arr { stroke: #5e584f; stroke-width: 1.4; fill: none; marker-end: url(#ah); }
+              .line { stroke: #5e584f; stroke-width: 1.4; fill: none; }
+              .lab { font: 400 10px -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif; fill: #5e584f; }
+              @media (prefers-color-scheme: dark) {
+                .t { fill: #ece8e1; }
+                .s, .lab { fill: #a8a29a; }
+                .box { fill: #1b1e23; stroke: #3a4048; }
+                .box-t { fill: #24343a; stroke: #9ec9d6; }
+                .box-u { fill: #3a2416; stroke: #f0b894; }
+                .box-l { fill: #22262b; stroke: #6b7280; }
+                .arr, .line { stroke: #a8a29a; }
+              }
+            </style>
+            <marker id="ah" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+              <polygon points="0 0, 7 3.5, 0 7" fill="#5e584f"/>
+            </marker>
+          </defs>
+          <rect class="box-t" x="40" y="8" width="280" height="70" rx="10"/>
+          <text class="t" x="180" y="36" text-anchor="middle">可信网关 OpenClaw Gateway</text>
+          <text class="s" x="180" y="56" text-anchor="middle">网络 / 身份 / 沙箱策略 · 独立容器或集群</text>
+
+          <line class="arr" x1="180" y1="80" x2="180" y2="114"/>
+          <text class="lab" x="188" y="104">远程 harness 执行</text>
+
+          <rect class="box-u" x="40" y="118" width="280" height="78" rx="10"/>
+          <text class="t" x="180" y="144" text-anchor="middle">不可信：智能体 + 它写的代码</text>
+          <text class="s" x="180" y="164" text-anchor="middle">沙箱：域名白名单 / 只写工作目录</text>
+          <text class="s" x="180" y="180" text-anchor="middle">进程隔离 · 明确屏蔽危险出口</text>
+
+          <line class="arr" x1="90" y1="198" x2="90" y2="236"/>
+          <line class="arr" x1="180" y1="198" x2="180" y2="236"/>
+          <line class="arr" x1="270" y1="198" x2="270" y2="236"/>
+
+          <rect class="box" x="16" y="240" width="108" height="72" rx="10"/>
+          <text class="t" x="70" y="268" text-anchor="middle">凭据代理</text>
+          <text class="s" x="70" y="288" text-anchor="middle">密钥不对</text>
+          <text class="s" x="70" y="302" text-anchor="middle">智能体可见</text>
+
+          <rect class="box" x="132" y="240" width="96" height="72" rx="10"/>
+          <text class="t" x="180" y="268" text-anchor="middle">审核智能体</text>
+          <text class="s" x="180" y="288" text-anchor="middle">Auto-review</text>
+          <text class="s" x="180" y="302" text-anchor="middle">高价值再交人</text>
+
+          <rect class="box" x="236" y="240" width="108" height="72" rx="10"/>
+          <text class="t" x="290" y="262" text-anchor="middle">独立身份</text>
+          <text class="s" x="290" y="280" text-anchor="middle">关联 ChatGPT</text>
+          <text class="s" x="290" y="296" text-anchor="middle">服务账号</text>
+
+          <line class="line" x1="70" y1="314" x2="70" y2="348"/>
+          <line class="line" x1="180" y1="314" x2="180" y2="348"/>
+          <line class="line" x1="290" y1="314" x2="290" y2="348"/>
+          <line class="line" x1="70" y1="348" x2="290" y2="348"/>
+          <line class="arr" x1="180" y1="348" x2="180" y2="380"/>
+
+          <rect class="box-l" x="40" y="384" width="280" height="72" rx="10"/>
+          <text class="t" x="180" y="412" text-anchor="middle">日志</text>
+          <text class="s" x="180" y="432" text-anchor="middle">控制面配置变更 + 智能体全部回合</text>
+          <text class="s" x="180" y="448" text-anchor="middle">访问仅限安全团队少数人</text>
+        </svg>
+      </div>
+      <p class="fig-note">示意图按原文做法整理，不是官方配图。箭头表示控制与审计关系，不是网络拓扑。</p>
+    </section>
+
+    <section id="s1">
+      <h2>做法一：把可信网关和不可信智能体分开</h2>
+      <p>要做安全，先把两类东西拆开。可信的一边是确定性逻辑：网络、身份、沙箱策略。这是传统静态代码，除了软件缺陷，应当按配置行事。不可信的一边是智能体本身、它的执行环境，以及它写出来的代码——这里会动态生成代码去完成目标，对行为没有硬保证。</p>
+      <p>他们为此在开源项目里做了远程 harness 执行（<a href="https://docs-enterprise.openclaw.org/guides/topics/remote-harness/#gateway-and-harness" target="_blank" rel="noopener noreferrer">remote harness execution</a>）。这样 <a href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener noreferrer">OpenClaw Gateway</a> 可以跑在单独的容器里；在 OpenAI 自己的部署里，还跑在单独的集群里，和智能体 harness 分开。</p>
+      <p>拆开之后，网关（负责配置智能体的那一层）可以被当作可信的确定性代码；安全工作就可以集中在给不可信的智能体工作负载做沙箱。</p>
+    </section>
+
+    <section id="s2">
+      <h2>做法二：用沙箱画出硬边界</h2>
+      <p>沙箱用来限制智能体实际能做的事。他们的 OpenClaw 部署用了四类控制：</p>
+      <div class="grid2">
+        <div class="pill"><b>网络</b><span>控制能访问哪些终点。使用组织托管的域名白名单，并对受限终点做明确屏蔽。</span></div>
+        <div class="pill"><b>工作区</b><span>控制能访问哪些文件。只允许对智能体工作目录写入。</span></div>
+        <div class="pill"><b>进程</b><span>控制能接触哪些进程。依赖 Codex Linux sandbox 做进程隔离。</span></div>
+        <div class="pill"><b>秘密</b><span>通过凭据代理管理密钥，使秘密不对智能体可见。</span></div>
+      </div>
+      <p>具体落地时，他们用的是 Codex harness 自带的沙箱。设置分成两份：<a href="https://developers.openai.com/codex/enterprise/managed-configuration#admin-enforced-requirements-requirementstoml" target="_blank" rel="noopener noreferrer"><code>requirements.toml</code></a> 用来限制 Codex 配置里哪些选项可用；<a href="https://developers.openai.com/codex/config-basic#codex-configuration-file" target="_blank" rel="noopener noreferrer"><code>config.toml</code></a> 才是实际的 Codex 配置。</p>
+      <p>文章还提到另外两项控制：去掉使用 <a href="https://developers.openai.com/codex/agent-approvals-security#common-sandbox-and-approval-combinations" target="_blank" rel="noopener noreferrer"><code>danger-full-access</code></a> 模式的能力；搜索改走 <a href="https://developers.openai.com/codex/config-basic#web-search-mode" target="_blank" rel="noopener noreferrer">cached web search</a>，查询会经过 OpenAI 自己的搜索索引，而不是实时托管搜索。</p>
+
+      <h3>requirements.toml 原文</h3>
+      <p>下面按原文配置原样收录。注释也保留英文原文。</p>
+      <div class="codeblock">
+        <div class="bar">
+          <span>requirements.toml</span>
+          <span class="code-hint">可左右滑动</span>
+          <button type="button" class="copy-btn" data-target="code-req">复制</button>
+        </div>
+        <div class="code-scroll">
+<pre id="code-req"><code># Exclude unrestricted "danger-full-access" sandbox mode.
+allowed_sandbox_modes = ["read-only", "workspace-write"]
+
+# Permit cached hosted search, but not live hosted search.
+allowed_web_search_modes = ["cached"]
+
+# Require the managed network proxy.
+experimental_network.enabled = true
+
+# Prevent user-level configuration from expanding the domain allowlist.
+experimental_network.managed_allowed_domains_only = true
+
+# Allow only these destinations; replace with the workload's required hosts.
+experimental_network.allowed_domains = [
+  "github.com",
+  "api.github.com",
+  "codeload.github.com",
+]
+
+# Explicitly block these destinations, including cloud metadata endpoints.
+experimental_network.denied_domains = [
+  "pastebin.com",
+  "*.pastebin.com",
+  "webhook.site",
+  "metadata.google.internal",
+  "169.254.169.254",
+]</code></pre>
+        </div>
+      </div>
+      <ul class="explain">
+        <li><span class="k">allowed_sandbox_modes</span>只放开「只读」和「可写工作目录」两种沙箱模式，把不受限的 <code>danger-full-access</code> 排除在可选项之外。</li>
+        <li><span class="k">allowed_web_search_modes</span>只允许缓存托管搜索，不允许实时托管搜索。原文说明，缓存搜索会走 OpenAI 自己的搜索索引。</li>
+        <li><span class="k">experimental_network.enabled</span>强制使用托管网络代理。</li>
+        <li><span class="k">experimental_network.<wbr>managed_allowed_domains_only</span>禁止用户级配置扩大域名白名单。也就是白名单由管理侧锁定，智能体或个人配置不能自行加域。</li>
+        <li><span class="k">experimental_network.allowed_domains</span>示例里只放行 <code>github.com</code>、<code>api.github.com</code>、<code>codeload.github.com</code>。原文注释写得很清楚：要替换成该工作负载真正需要的主机，不能把这份示例当通用白名单。</li>
+        <li><span class="k">experimental_network.denied_domains</span>明确屏蔽 <code>pastebin.com</code>、<code>*.pastebin.com</code>、<code>webhook.site</code>、<code>metadata.google.internal</code> 和云元数据地址 <code>169.254.169.254</code>。即便白名单有疏漏，这类常被用来外泄或读云凭证的出口也被直接拦住。</li>
+      </ul>
+
+      <h3>config.toml 原文</h3>
+      <div class="codeblock">
+        <div class="bar">
+          <span>config.toml</span>
+          <span class="code-hint">可左右滑动</span>
+          <button type="button" class="copy-btn" data-target="code-cfg">复制</button>
+        </div>
+        <div class="code-scroll">
+<pre id="code-cfg"><code># Select the permission profile defined below.
+default_permissions = "openclaw"
+
+# Use cached hosted search.
+web_search = "cached"
+
+[permissions.openclaw.filesystem]
+# Allow reads needed by the minimal runtime environment.
+":minimal" = "read"
+
+# Allow reading and modifying the agent's workspace.
+"/home/dev-user/openclaw-workspaces" = "write"
+
+# Allow reading managed assets without modifying them.
+"/home/dev-user/read-only" = "read"
+
+# Prevent access to SSH credentials.
+"/home/dev-user/.ssh" = "deny"
+
+[permissions.openclaw.network]
+# Permit network access through the administrator-required proxy.
+enabled = true
+
+# Do not inherit an upstream proxy.
+allow_upstream_proxy = false
+
+# Keep the proxy's local/private-address guard enabled.
+allow_local_binding = false
+
+# Disable the SOCKS5 listener.
+enable_socks5 = false
+
+# Disable SOCKS5 UDP support.
+enable_socks5_udp = false
+
+# Do not permit proxy listeners on non-loopback addresses.
+dangerously_allow_non_loopback_proxy = false
+
+# Do not permit unrestricted Unix-socket access.
+dangerously_allow_all_unix_sockets = false
+
+[shell_environment_policy]
+# Preserve default filtering of sensitive environment variables.
+ignore_default_excludes = false
+
+# Remove GitHub credentials from agent command environments.
+# This does not hide credentials stored in accessible files.
+exclude = [
+  "GH_TOKEN",
+  "GITHUB_TOKEN",
+  "OPENCLAW_GITHUB_BASIC_AUTH",
+  "OPENCLAW_GITHUB_READONLY_BASIC_AUTH",
+]
+
+[apps._default]
+# Disable apps unless individually enabled.
+enabled = false
+
+# Disable destructive app operations by default.
+destructive_enabled = false
+
+# Disable open-world app operations by default.
+open_world_enabled = false</code></pre>
+        </div>
+      </div>
+      <ul class="explain">
+        <li><span class="k">default_permissions</span>选用下面定义的 <code>openclaw</code> 权限配置。</li>
+        <li><span class="k">web_search</span>实际搜索模式设为缓存托管搜索，与 <code>requirements.toml</code> 的限制一致。</li>
+        <li><span class="k">[permissions.openclaw.filesystem]</span><code>:minimal = "read"</code>：最小运行环境所需的读取；<code>/home/dev-user/openclaw-workspaces = "write"</code>：智能体工作目录可读写；<code>/home/dev-user/read-only = "read"</code>：托管资源只读、不可改；<code>/home/dev-user/.ssh = "deny"</code>：禁止访问 SSH 凭据。</li>
+        <li><span class="k">[permissions.openclaw.network]</span>网络只能走管理员要求的代理（<code>enabled = true</code>）。同时关掉一串可能把隔离撕开的开关：不继承上游代理、保持对本地/私有地址的防护、关闭 SOCKS5 及其 UDP、不允许在非回环地址上开代理监听、不允许不受限的 Unix socket 访问。</li>
+        <li><span class="k">[shell_environment_policy]</span>保留默认的敏感环境变量过滤（<code>ignore_default_excludes = false</code>），并额外从智能体命令环境里去掉 <code>GH_TOKEN</code>、<code>GITHUB_TOKEN</code>、<code>OPENCLAW_GITHUB_BASIC_AUTH</code>、<code>OPENCLAW_GITHUB_READONLY_BASIC_AUTH</code>。<strong>原文专门写了一句：这不会隐藏可访问文件里存储的凭据。</strong></li>
+        <li><span class="k">[apps._default]</span>默认禁用 apps，除非单独开启；破坏性操作和开放世界操作默认也关闭。</li>
+      </ul>
+      <div class="callout view">
+        <p><span class="tag tag-view">我的看法</span> 这份配置是 OpenAI 自己部署的样例，路径和域名都不能原样照搬。真正可直接借鉴的是原则：白名单要按工作负载收紧，危险出口要明确拉黑，密钥不要出现在智能体眼前，而且「环境变量里删掉 token」并不等于文件里的密钥也安全了。</p>
+      </div>
+    </section>
+
+    <section id="s3">
+      <h2>做法三：Auto-review，用第二个智能体审每个动作</h2>
+      <p>前面的控制都是静态的，靠传统确定性代码防止智能体做偏。文章认为，随着模型变强，还需要能跟着算力一起增强的防御，也就是用别的模型来守。</p>
+      <p>Auto-review 的做法是：让第二个智能体监测并批准主智能体的动作。如果每个权限提示都要人点，人会被训练成盲目全开，也就是他们说的 review fatigue（审批疲劳）。用大模型审核先做过滤，才能把人的注意力留给高价值审批。文章写明，这是 OpenClaw 和 Codex 都原生支持的功能。</p>
+      <p>在他们的 OpenClaw 部署里，所有智能体动作都强制走 auto review。</p>
+    </section>
+
+    <section id="s4">
+      <h2>做法四：每个智能体有独立身份</h2>
+      <p>当智能体采取一个动作时，需要能审计这个动作、给它分配资源访问，并分清这件事是智能体发起的，还是用户发起的。智能体身份就是用来做这件事的。</p>
+      <p>文章提到两类正在形成的规范：</p>
+      <ul>
+        <li><a href="https://datatracker.ietf.org/doc/draft-carleton-workload-authz-grant/" target="_blank" rel="noopener noreferrer">WAG</a>（原文链接为 IETF 草案 <i>Workload Authorization Grant</i>）：让智能体以自己的身份访问资源；</li>
+        <li><a href="https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-assertion-authz-grant/" target="_blank" rel="noopener noreferrer">XAA</a>（原文链接为 IETF 草案 <i>Identity Assertion JWT Authorization Grant</i>）：让智能体通过 OAuth 委托，代表用户行事。</li>
+      </ul>
+      <p>文章特别区分：智能体身份不等于服务账号。服务账号是给机器人单独的 API 访问。两者应当一起用——智能体以自己的身份行动，同时通过与该身份关联的服务账号去访问第三方服务。</p>
+      <p>在他们的部署里，每个智能体都有独一无二的身份，并关联一个 <a href="https://learn.chatgpt.com/docs/enterprise/service-accounts" target="_blank" rel="noopener noreferrer">ChatGPT Service Account</a>。这样每个智能体有自己的推理凭证，与用户的凭证分开；团队也可以给智能体接自定义插件。出了事可以审计，必要时还能关掉推理。</p>
+    </section>
+
+    <section id="s5">
+      <h2>做法五：全部留日志</h2>
+      <p>完整的可观测性，是为了让运营者看清智能体的完整生命周期：它是怎么被配置的，后来又做了哪些动作。对常驻智能体来说，这一点尤其关键，因为要靠它追踪和发现做偏的行为。</p>
+      <p>他们的做法是：全部记录——控制面上的每一次配置变更，以及智能体的全部回合。由于这些回合可能包含敏感信息，日志被锁下来，只对安全团队中少数几个人开放。</p>
+    </section>
+
+    <section id="scale">
+      <h2>规模，以及 OCE</h2>
+      <p>文章开头写：他们已在全公司部署常驻智能体，其中包含数百个 OpenClaw 智能体。 <span class="tag tag-oa">OpenAI 自述</span></p>
+      <p>收尾处又写：内部试点 OpenClaw 之后，技术和非技术团队的生产率和采用率都出现大幅跃升；现在有超过 500 个智能体在后台主动运行，做有实际意义的工作，例如根据产品反馈自动开 PR，或持续对新产品功能做数据实验。 <span class="tag tag-oa">OpenAI 自述</span></p>
+      <p>这两处表述并不完全相同：前面说的是「数百个 OpenClaw 智能体」，后面说的是「超过 500 个智能体」。原文没有写清这 500 多个是否全部都是 OpenClaw，本页也不把两个数字合并成一句话。</p>
+
+      <div class="callout promo">
+        <p><span class="tag tag-promo">【推广】</span> 在 OpenAI Dev Day 上，他们宣布了 OpenClaw Enterprise（OCE）：一个开源、厂商中立的智能体控制平面。文章称，若使用 OCE 并选用标准 Codex preset，就可以在启动智能体时带上文中提到的许多防护。项目目前仍处于试点阶段，他们计划在今年年底前做到 1.0 版本。</p>
+        <p>相关链接：<a href="https://openclaw.ai/blog/openclaw-enterprise" target="_blank" rel="noopener noreferrer">OCE 介绍</a>；<a href="https://github.com/openclaw/openclaw-enterprise/blob/main/docs/guides/topics/standard-codex-preset.md" target="_blank" rel="noopener noreferrer">standard Codex preset</a>。</p>
+      </div>
+    </section>
+
+    <section id="checklist">
+      <h2>自己跑智能体可以照做的检查清单 <span class="tag tag-mine">我的整理</span></h2>
+      <p>下面不是原文附录，而是我按文章做法整理出的自用清单。示例域名和路径要换成自己的，不要原样粘贴。勾选只存在于当前页面，不会上传。</p>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c1"><label for="c1">把控制面 / 网关和智能体运行环境拆开，至少分到不同容器；有条件再分到不同集群。</label></li>
+        <li><input type="checkbox" id="c2"><label for="c2">把网关视为可信确定性代码，把智能体、它的环境和它写的代码视为不可信。</label></li>
+        <li><input type="checkbox" id="c3"><label for="c3">禁用 <code>danger-full-access</code>，只保留只读或「只写工作目录」这类沙箱模式。</label></li>
+        <li><input type="checkbox" id="c4"><label for="c4">网络用组织托管的域名白名单，并禁止用户或智能体自行扩大白名单。</label></li>
+        <li><input type="checkbox" id="c5"><label for="c5">白名单按工作负载填写，不照搬示例里的 GitHub 域名。</label></li>
+        <li><input type="checkbox" id="c6"><label for="c6">明确屏蔽 <code>pastebin.com</code>、<code>*.pastebin.com</code>、<code>webhook.site</code>，以及云元数据地址（如 <code>169.254.169.254</code>、<code>metadata.google.internal</code>）。</label></li>
+        <li><input type="checkbox" id="c7"><label for="c7">只允许对工作目录写入；托管资源只读；拒绝访问 <code>.ssh</code> 等凭据目录。</label></li>
+        <li><input type="checkbox" id="c8"><label for="c8">用凭据代理管理密钥，不让秘密直接对智能体可见。</label></li>
+        <li><input type="checkbox" id="c9"><label for="c9">从命令环境中去掉 <code>GH_TOKEN</code>、<code>GITHUB_TOKEN</code> 等令牌，同时检查工作目录里是否还放着密钥文件——去掉环境变量并不能隐藏文件里的凭据。</label></li>
+        <li><input type="checkbox" id="c10"><label for="c10">启用进程隔离；不继承上游代理；关闭 SOCKS5、非回环代理监听和不受限的 Unix socket。</label></li>
+        <li><input type="checkbox" id="c11"><label for="c11">默认关闭 apps，以及破坏性、开放世界类操作，需要时再单独打开。</label></li>
+        <li><input type="checkbox" id="c12"><label for="c12">搜索尽量走受约束的通道（原文用的是缓存托管搜索），避免智能体随意做实时全网检索。</label></li>
+        <li><input type="checkbox" id="c13"><label for="c13">对每个动作启用 Auto-review（第二个智能体先审），人只处理高价值审批，避免审批疲劳导致盲目放行。</label></li>
+        <li><input type="checkbox" id="c14"><label for="c14">每个智能体使用独立身份，不要共用用户凭证；需要访问第三方服务时，用与该身份关联的服务账号。</label></li>
+        <li><input type="checkbox" id="c15"><label for="c15">记录控制面的每次配置变更，以及智能体的全部回合；日志可能含敏感信息，访问范围要收得很窄。</label></li>
+        <li><input type="checkbox" id="c16"><label for="c16">出了事要能关掉该智能体的推理或访问，而不是只能事后看日志。</label></li>
+      </ul>
+    </section>
+
+    <section id="view">
+      <h2>我的看法</h2>
+      <p>这五条可以看成两层：一层是确定性的硬边界（分容器、沙箱、凭据代理、身份、日志），一层是能跟着模型能力一起加码的审核（Auto-review）。只做其中一层都不完整——硬边界拦不住「看起来合法但目标已经做偏」的动作，只靠模型审核又没有底线。</p>
+      <p>Auto-review 能减轻人的审批疲劳，但审核模型和执行模型可能有类似盲区。原文没有讨论这一点。我的看法是：高风险动作（对外发送、改生产配置、触碰密钥、扩大网络范围）仍然应该留给人，不能因为「已经有第二个智能体审过了」就全部自动放行。</p>
+      <p>「超过 500 个智能体」是 OpenAI 对其内部试点的自述，不能据此推断外面用同样配置就能安全跑到这个规模。OCE 仍在试点，年底 1.0 是他们的计划，不是已经交付的保证。 <span class="tag tag-promo">【推广】</span></p>
+    </section>
+
+    <footer class="page">
+      <p>精读依据：Kevin S Lin，《<a href="https://developers.openai.com/blog/securing-persistent-agents-like-openclaw-at-openai" target="_blank" rel="noopener noreferrer">Securing persistent agents like OpenClaw at OpenAI</a>》，OpenAI 开发者博客，原文页面标注日期 2026年11月12日。</p>
+      <p>本页由译者整理，仅供个人阅读，不代表 OpenAI 官方译本。</p>
+    </footer>
+  </div>
+
+<script>
+(function () {
+  document.querySelectorAll(".copy-btn").forEach(function (btn) {
+    btn.addEventListener("click", async function () {
+      var id = btn.getAttribute("data-target");
+      var el = document.getElementById(id);
+      if (!el) return;
+      var text = el.textContent.replace(/^\n/, "").replace(/\n$/, "");
+      var ok = false;
+      try {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      } catch (e) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+        document.body.removeChild(ta);
+      }
+      var prev = btn.textContent;
+      btn.textContent = ok ? "已复制" : "复制失败";
+      btn.classList.toggle("ok", ok);
+      setTimeout(function () {
+        btn.textContent = prev;
+        btn.classList.remove("ok");
+      }, 1600);
+    });
+  });
+})();
+</script>
+<a id="wk-back" href="../" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:99999;font:13px/1 -apple-system,'PingFang SC','Noto Sans SC',sans-serif;padding:9px 13px;border-radius:99px;background:rgba(20,22,27,.82);color:#f08060;border:1px solid rgba(240,128,96,.45);text-decoration:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)">← 值得留下</a>
+</body>
+</html>

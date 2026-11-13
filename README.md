@@ -15,6 +15,8 @@
   「看十年」2026 公开课精编：AI 刚进入第二阶段，"浏览器"还没出现。智能商业、AI 原生、智能复利、创智组织、战略生成，配示意图。
 
 ### 文章
+- [OpenAI 怎么保护常驻智能体：OpenClaw 安全精读](openclaw-security/)（2026-11-14）  
+  OpenAI 开发者博客文章精读（OpenAI 自述，作者 Kevin S Lin，[原文](https://developers.openai.com/blog/securing-persistent-agents-like-openclaw-at-openai)）：网关分离、沙箱、Auto-review、独立身份、日志五条做法，附架构图、Codex 配置与 16 条检查清单。
 - [当 AI 开始建造自己：Anthropic Institute 文章讲解](anthropic-when-ai-builds-itself/)（2026-11-14）  
   Anthropic Institute 文章讲解：AI 已在加速自身研发。截至 2026 年 5 月，合并进代码库的代码有 80% 以上由 Claude 编写；完全的递归自我改进还没到。按原文结构走完，保留全部 5 张原图。
 - [Dan Koe：2027 年最赚钱的 AI 生意](dan-koe-2027-ai-business/)（2026-11-06）  
