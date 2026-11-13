@@ -15,6 +15,8 @@
   「看十年」2026 公开课精编：AI 刚进入第二阶段，"浏览器"还没出现。智能商业、AI 原生、智能复利、创智组织、战略生成，配示意图。
 
 ### 文章
+- [当 AI 开始建造自己：Anthropic Institute 文章讲解](anthropic-when-ai-builds-itself/)（2026-11-14）  
+  Anthropic Institute 文章讲解：AI 已在加速自身研发。截至 2026 年 5 月，合并进代码库的代码有 80% 以上由 Claude 编写；完全的递归自我改进还没到。按原文结构走完，保留全部 5 张原图。
 - [Dan Koe：2027 年最赚钱的 AI 生意](dan-koe-2027-ai-business/)（2026-11-06）  
   2027 年一个人能做的最赚钱的 AI 生意：为自己的品牌、或别人的品牌抓住注意力。11 节拆解与五阶段执行清单，附内容地图计算器。
 - [《Building an AI-native engineering org》深度解读](ai-native-engineering-org/)（2026-11-02）  
