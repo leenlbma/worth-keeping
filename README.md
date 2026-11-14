@@ -15,6 +15,8 @@
   「看十年」2026 公开课精编：AI 刚进入第二阶段，"浏览器"还没出现。智能商业、AI 原生、智能复利、创智组织、战略生成，配示意图。
 
 ### 文章
+- [Eian：100 个提升审美的设计网站](design-sites-100/)（2026-11-14）  
+  Eian（@EianLu）X 长文《100 个提升审美的设计网站大赏》整理摘编：9 类 100 个站点，附四个使用办法。[原文](https://x.com/EianLu/status/2121219503988113557)。
 - [OpenAI 怎么保护常驻智能体：OpenClaw 安全精读](openclaw-security/)（2026-11-14）  
   OpenAI 开发者博客文章精读（OpenAI 自述，作者 Kevin S Lin，[原文](https://developers.openai.com/blog/securing-persistent-agents-like-openclaw-at-openai)）：网关分离、沙箱、Auto-review、独立身份、日志五条做法，附架构图、Codex 配置与 16 条检查清单。
 - [当 AI 开始建造自己：Anthropic Institute 文章讲解](anthropic-when-ai-builds-itself/)（2026-11-14）  
