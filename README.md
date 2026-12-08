@@ -29,6 +29,8 @@
   21 个公开案例复盘 AI 在存量代码迁移里的实际效果，附 10 张数据图。
 
 ### 译文
+- [【译】好的写作，用不用 agent 都行](addy-good-writing-zh/)（2026-12-08）  
+  原文作者 Addy Osmani（[X 原文](https://x.com/addyosmani/status/2130198795678015606)），中文全文翻译：好的写作是有用的、清晰的、属于你的。
 - [【译】Agentic evals：如何判断 AI 智能体有没有把事办成](agentic-evals-zh/)（2026-10-11）  
   原文作者 Sergii Makarevych（[X 原文](https://x.com/sermakarevich/status/2108942010123968804)），中文全文翻译。
 
