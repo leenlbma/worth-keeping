@@ -29,12 +29,16 @@
   21 个公开案例复盘 AI 在存量代码迁移里的实际效果，附 10 张数据图。
 
 ### 译文
+- [Sam Altman × a16z：我们正站在奇点前夜（全文中文）](altman-a16z-zh/)（2026-12-15）  
+  The a16z Show 访谈（2026-12-06，[原节目](https://a16z.com/podcast/openai-ceo-on-where-ai-takes-us-next/)），Ben Horowitz、Erik Torenberg 对谈 Sam Altman，中文全文翻译。
 - [【译】好的写作，用不用 agent 都行](addy-good-writing-zh/)（2026-12-08）  
   原文作者 Addy Osmani（[X 原文](https://x.com/addyosmani/status/2130198795678015606)），中文全文翻译：好的写作是有用的、清晰的、属于你的。
 - [【译】Agentic evals：如何判断 AI 智能体有没有把事办成](agentic-evals-zh/)（2026-10-11）  
   原文作者 Sergii Makarevych（[X 原文](https://x.com/sermakarevich/status/2108942010123968804)），中文全文翻译。
 
 ### 播客
+- [Sam Altman × a16z：6 个核心观点（可视化解读）](altman-a16z-visual/)（2026-12-15）  
+  Sam Altman 做客 The a16z Show（2026-12-06，[视频](https://www.youtube.com/watch?v=oXqDllZfe5g)）的 6 个核心观点，配图解读。
 - [对话孙宇晨：年轻人如何抓住 AI 时代的机会？](sun-yuchen-ai-youth/)（2026-10-09）  
   播客 39 章逐章整理。
 
