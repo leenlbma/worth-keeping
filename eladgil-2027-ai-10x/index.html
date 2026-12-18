@@ -1,0 +1,219 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>Elad Gil：2027 年 AI 的 10 倍加速 · 可视化解读</title><style>
+:root{--bg:#fff;--ink:#0a0a0a;--mute:#5a5a5a;--line:#0a0a0a;--hair:#d4d4d4;--soft:#f2f2f2;--inv:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0b0b;--ink:#f2f2f2;--mute:#a3a3a3;--line:#f2f2f2;--hair:#3a3a3a;--soft:#171717;--inv:#0b0b0b}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.8 "Helvetica Neue",Helvetica,Arial,"Noto Sans CJK SC","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:720px;margin:0 auto;padding:22px 20px 56px}
+a{color:inherit}
+.top{display:flex;justify-content:space-between;gap:12px;border-top:4px solid var(--line);padding-top:8px;font-size:11.5px;letter-spacing:.16em;color:var(--mute)}
+h1{font-size:42px;line-height:1.1;margin:34px 0 14px;font-weight:800;letter-spacing:-.025em}
+h1 .hl{background:var(--ink);color:var(--inv);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.en{font-size:14px;color:var(--mute);margin:0 0 22px}
+.take{border-top:2px solid var(--line);border-bottom:2px solid var(--line);padding:14px 0;margin:0 0 20px;font-size:19px;line-height:1.5;font-weight:700}
+.meta{margin:0;font-size:13.5px;line-height:1.6}
+.meta div{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:6px 0;border-bottom:1px solid var(--hair)}
+.meta dt{color:var(--mute)}.meta dd{margin:0}
+.post{margin:18px 0 0;padding:10px 0 10px 14px;border-left:4px solid var(--line);font-size:14.5px;line-height:1.7}
+.post .lbl{display:block;font-size:11.5px;letter-spacing:.14em;color:var(--mute)}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:26px 0 0;border-top:2px solid var(--line)}
+.nav a{display:flex;gap:8px;text-decoration:none;font-size:13.5px;padding:8px 4px;border-bottom:1px solid var(--hair);line-height:1.4}
+.nav b{font-weight:800;min-width:20px}
+section{margin-top:64px}
+.sh{display:flex;align-items:center;gap:10px;border-top:4px solid var(--line);padding-top:8px;font-size:11.5px;letter-spacing:.14em;color:var(--mute)}
+.sn{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:.05em}
+h2{font-size:29px;line-height:1.22;margin:18px 0 14px;font-weight:800;letter-spacing:-.02em}
+.bd p{margin:0 0 .9em}
+.fig{margin:22px 0 0}
+svg{display:block;width:100%;height:auto}
+.fill{fill:var(--ink)}.ti{fill:var(--ink)}.tm{fill:var(--mute)}.fink{fill:var(--ink)}
+.ring{fill:var(--bg);stroke:var(--ink);stroke-width:2.5}
+.lnk{stroke:var(--ink);stroke-width:1.5}
+.cv1{fill:none;stroke:var(--ink);stroke-width:4}
+.cv2{fill:none;stroke:var(--ink);stroke-width:2}
+.cv3{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:5 4}
+.br{stroke:var(--ink);stroke-width:1;stroke-dasharray:3 3}
+.figcap{font-size:12.5px;color:var(--mute);margin:8px 0 0;line-height:1.55}
+.uv{display:inline-block;font-size:11px;border:1px solid var(--ink);padding:0 4px;margin-left:4px;line-height:1.5;vertical-align:1px}
+.ladder{margin-top:20px;border-top:2px solid var(--line)}
+.ladder>div{padding:7px 10px;border-bottom:1px solid var(--hair);font-size:15px}
+.ladder .gap{font-size:12.5px;color:var(--mute);padding-left:26px;border-bottom:0;position:relative}
+.ladder .gap:before{content:"";position:absolute;left:12px;top:0;bottom:0;border-left:2px solid var(--ink)}
+.mx{display:grid;grid-template-columns:78px 1fr 1fr;border-top:2px solid var(--line);border-left:0}
+.mx>div{padding:10px 8px;border-bottom:1px solid var(--hair);font-size:14px;line-height:1.45}
+.mh{font-size:12.5px;font-weight:700;letter-spacing:.06em}
+.mr{font-weight:700}
+.mc.ok{font-weight:700}
+.mc.bad{background:var(--ink);color:var(--inv);font-weight:700}
+.mc small{font-weight:400;font-size:11.5px;opacity:.85}
+.q{margin:18px 0 0;padding:14px 0 12px;border-top:2px solid var(--line);border-bottom:2px solid var(--line)}
+.q p{margin:0;font-size:19px;line-height:1.5;font-weight:700}
+.q cite{display:block;font-style:normal;font-size:12.5px;color:var(--mute);margin-top:8px}
+.grp{border-top:2px solid var(--line)}
+.g{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:12px 8px;border-bottom:1px solid var(--hair)}
+.g.on{background:var(--ink);color:var(--inv)}
+.gp{font-size:30px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.gp.sm{font-size:19px;padding-top:6px}
+.gd{font-size:14px;line-height:1.65}
+.flow{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr;align-items:stretch;border-top:2px solid var(--line);border-bottom:2px solid var(--line)}
+.fb{padding:10px 6px;text-align:center}
+.fb span{display:block;font-size:11px;letter-spacing:.1em;color:var(--mute)}
+.fb b{display:block;font-size:14px;line-height:1.4;margin-top:4px}
+.fb.on{background:var(--ink);color:var(--inv)}.fb.on span{color:var(--inv);opacity:.75}
+.fx{display:flex;align-items:center;justify-content:center;font-weight:800}
+.bignum{margin-top:18px;border-left:6px solid var(--ink);padding:2px 0 2px 14px}
+.bignum .n{font-size:42px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.bignum .d{font-size:14.5px;line-height:1.7;margin-top:6px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--line);border-bottom:2px solid var(--line)}
+.col{padding:12px 10px}.col+.col{border-left:1px solid var(--hair)}
+.col.on{background:var(--ink);color:var(--inv)}
+.ch{font-size:18px;font-weight:800;margin-bottom:6px}
+.ch span{display:block;font-size:11.5px;font-weight:400;letter-spacing:.1em;opacity:.7}
+.col p{margin:0;font-size:14px;line-height:1.65}
+.col ul{margin:0;padding-left:1.1em;font-size:14px;line-height:1.7}
+.qs{margin-top:16px;border:1px solid var(--line);padding:10px 14px}
+.qh{font-size:12px;letter-spacing:.12em;color:var(--mute)}
+.qs ul{margin:4px 0 0;padding-left:1.1em;font-size:14.5px;line-height:1.7}
+.rsi{display:grid;grid-template-columns:1fr 24px 1fr;border-top:2px solid var(--line);border-bottom:2px solid var(--line)}
+.rb{padding:12px 10px}.rb.on{background:var(--ink);color:var(--inv)}
+.rk{font-size:11.5px;letter-spacing:.1em;opacity:.7}
+.rv{font-size:22px;font-weight:800}
+.rb p{margin:4px 0 0;font-size:13.5px;line-height:1.6}
+.ra{display:flex;align-items:center;justify-content:center;font-weight:800}
+.four{margin:14px 0 0;padding-left:1.4em;font-size:14.5px;line-height:1.7}
+.conv{border-top:2px solid var(--line);padding-top:12px;text-align:center}
+.cf{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.cf span{border:1px solid var(--line);padding:4px 10px;font-size:14px;font-weight:700}
+.ca{font-size:18px;letter-spacing:.3em;margin:4px 0}
+.ct{display:inline-block;background:var(--ink);color:var(--inv);padding:3px 14px;font-weight:800;margin-bottom:14px}
+.bio{border-top:2px solid var(--line)}
+.bb{padding:10px 0;border-bottom:1px solid var(--hair)}
+.bb b{font-size:16px}.bb p{margin:2px 0 0;font-size:14.5px;line-height:1.7}
+.misc{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--line)}
+.misc>div{padding:10px 10px;border-bottom:1px solid var(--hair)}
+.misc>div:nth-child(odd){border-right:1px solid var(--hair);padding-left:0}
+.misc b{font-size:15px}.misc p{margin:2px 0 0;font-size:13.5px;line-height:1.65}
+.mine{margin-top:72px;background:var(--ink);color:var(--inv);padding:22px 18px 8px}
+.mine .tag{display:inline-block;border:1px solid var(--inv);padding:2px 8px;font-size:11.5px;letter-spacing:.14em}
+.mine h2{margin-top:14px}
+.mine ol{margin:0;padding-left:1.3em}
+.mine li{margin:0 0 16px;font-size:15.5px;line-height:1.75}
+.mine li b{display:block;font-size:17px}
+footer{margin-top:56px;border-top:4px solid var(--line);padding-top:12px;font-size:12.5px;color:var(--mute);line-height:1.75}
+footer a{color:var(--ink)}footer p{margin:0 0 .6em}
+@media (max-width:420px){h1{font-size:36px}h2{font-size:26px}main{padding:18px 18px 48px}.misc{grid-template-columns:1fr}.misc>div:nth-child(odd){border-right:0;padding-left:10px}.misc>div{padding-left:10px}.nav{grid-template-columns:1fr}}
+</style></head><body><main>
+<div class="top"><span>可视化解读 · X 长文</span><span>2026.12.18</span></div>
+<h1>2027 年，AI 的<br><span class="hl">10 倍加速</span></h1>
+<p class="en">AI 10X acceleration in 2027</p>
+<p class="take">作者说，AI 能力在指数增长，但人们的理解和落地是线性的，两者的差距会在 2027 年变得更大。</p>
+<dl class="meta">
+<div><dt>作者</dt><dd>Elad Gil（<a href="https://x.com/eladgil" target="_blank" rel="noopener noreferrer">@eladgil</a>）</dd></div>
+<div><dt>发布</dt><dd>2026-12-18 04:46（北京时间）</dd></div>
+<div><dt>原文</dt><dd><a href="https://x.com/eladgil/status/2133665154470683001" target="_blank" rel="noopener noreferrer">x.com/eladgil/status/2133665154470683001</a></dd></div>
+</dl>
+<div class="post"><span class="lbl">原帖文字</span>AI 领域发生的事情太多了。一些随想，很多可能是错的。</div>
+<nav class="nav"><a href="#s1"><b>01</b><span>冲向奇点的坡道</span></a><a href="#s2"><b>02</b><span>能力是指数，传播和落地是线性</span></a><a href="#s3"><b>03</b><span>指数型公司，配指数型价格</span></a><a href="#s4"><b>04</b><span>AI 的 99%、1%、0.0001%</span></a><a href="#s5"><b>05</b><span>为 agent 时代重做公司</span></a><a href="#s6"><b>06</b><span>从实习生，到同事，再到一群 agent</span></a><a href="#s7"><b>07</b><span>补上 30 多年的安全债</span></a><a href="#s8"><b>08</b><span>突然之间，什么都能用了</span></a><a href="#s9"><b>09</b><span>弱 RSI，和更强的形式</span></a><a href="#s10"><b>10</b><span>许多公司正走向同一个目标</span></a><a href="#s11"><b>11</b><span>生物制药：垂直整合，也有阻力</span></a><a href="#s12"><b>12</b><span>其余的短观点</span></a></nav>
+<section id="s1"><div class="sh"><span class="sn">01</span><span class="sk">坡道</span></div><h2>冲向奇点的坡道</h2><div class="bd"><p>作者说，2025 年 11 月 Anthropic 发布 Claude Opus 4.5，它的编程能力让 agent 时代、RSI 等成了很多公司的重点。他认为这个时刻不该被低估，虽然完全扩散要几年甚至十年。</p><p>他预计 2027 年同样会是很大的一年，甚至更大。开头他也说，AI 里每一年感觉像平常的两三年。</p></div><div class="fig"><svg viewBox="0 0 350 200" role="img" aria-label="作者列出的几个节点，按叙述顺序排列，示意">
+<defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="fink"/></marker></defs><g font-family="Helvetica Neue,Arial,Noto Sans CJK SC,sans-serif">
+<line x1="16" y1="30" x2="16" y2="180" class="lnk"/>
+<circle cx="16" cy="36" r="6" class="fill"/><text x="36" y="41" class="ti" font-size="15" font-weight="700">ChatGPT 发布</text>
+<circle cx="16" cy="84" r="6" class="fill"/><text x="36" y="89" class="ti" font-size="15" font-weight="700">o1 推理模型</text>
+<circle cx="16" cy="132" r="7" class="fill"/><text x="36" y="130" class="ti" font-size="15" font-weight="700">2025 年 11 月：Claude Opus 4.5</text>
+<text x="36" y="149" class="tm" font-size="12.5">作者说这是科技史上最重要的时刻之一</text>
+<circle cx="16" cy="180" r="7" class="ring"/><text x="36" y="185" class="ti" font-size="15" font-weight="700">2027：更大的一年</text>
+</g></svg><p class="figcap">示意：按作者的叙述顺序列出，不按时间比例画。具体月份只有 Opus 4.5 写明了。</p></div></section><section id="s2"><div class="sh"><span class="sn">02</span><span class="sk">两条差距</span></div><h2>能力是指数，传播和落地是线性</h2><div class="bd"><p>作者说，AI 能力在指数上复利增长。AI 的传播大致是线性的，靠传统媒体和口耳相传。AI 的扩散更慢。这造成了实验室、其他 AI 公司和其他世界之间的滞后。</p><p>他分出两条差距。理解差距：世界越来越落后于对 AI 能做什么的理解。落地差距：对世界其他地方来说，落地比传播还要落后，所以大实验室今天的收入，放到 3 到 5 年后看会显得很小。</p></div><div class="fig"><svg viewBox="0 0 350 230" role="img" aria-label="能力指数增长，传播和扩散线性增长，形成两条差距">
+<g font-family="Helvetica Neue,Arial,Noto Sans CJK SC,sans-serif">
+<line x1="28" y1="10" x2="28" y2="196" class="lnk"/><line x1="28" y1="196" x2="344" y2="196" class="lnk"/>
+<path d="M28 196 C 150 192, 230 150, 300 18" class="cv1"/>
+<path d="M28 196 L 300 120" class="cv2"/>
+<path d="M28 196 L 300 168" class="cv3"/>
+<text x="304" y="20" class="ti" font-size="12.5" font-weight="700">能力</text>
+<text x="304" y="124" class="ti" font-size="12.5" font-weight="700">传播</text>
+<text x="304" y="172" class="ti" font-size="12.5" font-weight="700">扩散</text>
+<line x1="290" y1="24" x2="290" y2="116" class="br"/>
+<line x1="286" y1="124" x2="286" y2="166" class="br"/>
+<text x="16" y="216" class="tm" font-size="12">时间 →</text>
+</g></svg>
+<p class="figcap">示意：三条曲线只表示作者说的形状，没有数据。</p>
+<div class="ladder">
+<div><b>实验室</b></div>
+<div class="gap">比湾区其他 AI 公司领先 6 个月</div>
+<div><b>湾区其他 AI 公司</b></div>
+<div class="gap">领先 6 个月</div>
+<div><b>其他科技公司</b></div>
+<div class="gap">领先 1 年以上</div>
+<div><b>世界其他地方</b></div>
+</div>
+<p class="figcap">理解差距：作者给的领先幅度。</p></div></section><section id="s3"><div class="sh"><span class="sn">03</span><span class="sk">估值</span></div><h2>指数型公司，配指数型价格</h2><div class="bd"><p>作者说，每隔一段时间会出现一次巨大的技术转变，有些公司定义或推动它，最后成为一代人里的大公司。互联网时代是 Google、Amazon、Meta，AI 时代到目前是 Anthropic 和 OpenAI。</p><p>他认为，指数增长的公司配得上指数估值。市场变坏，是在线性公司拿到指数估值的时候。他说 2020、2021 年发生过，现在也在大量发生。</p></div><div class="fig"><div class="mx">
+<div class="mh"></div><div class="mh">指数价格</div><div class="mh">线性价格</div>
+<div class="mr">指数公司</div><div class="mc ok">作者说：应该</div><div class="mc">—</div>
+<div class="mr">线性公司</div><div class="mc bad">作者说：坏事<br><small>2020、2021 年，以及现在</small></div><div class="mc ok">作者说：应该</div>
+</div>
+<blockquote class="q"><p>应该为指数型公司付指数型价格，为线性公司付线性价格。</p><cite>作者引 GIC 的 Chris Emanuel</cite></blockquote></div></section><section id="s4"><div class="sh"><span class="sn">04</span><span class="sk">人群分化</span></div><h2>AI 的 99%、1%、0.0001%</h2><div class="bd"><p>作者说，接下来两年世界会分成两组。大多数人是 AI 的 99%。AI 的 1% 会大幅加速，他们是 AI 原生、积极采用工具的人。</p><p>他还说，钱第一次能直接变成 token，token 就是智能，所以钱能直接变成劳动力。资本和规模会越来越重要。另外还有 0.0001%：在大前沿实验室工作、有早期模型权限的人。</p></div><div class="fig"><div class="grp">
+<div class="g"><div class="gp">99%</div><div class="gd"><b>大多数人</b>用 ChatGPT、Claude 等聊天工具，说 AI 帮了自己，可能被网络安全的报道弄糊涂。大致是线性的。</div></div>
+<div class="g on"><div class="gp">1%</div><div class="gd"><b>AI 原生、积极用工具的人</b>用 AI 更快地建数据中心，以前所未有的速度出新药，「一个月解决一个世纪的数学」。活在指数上。</div></div>
+<div class="g"><div class="gp sm">0.0001%</div><div class="gd"><b>在 2 到 4 家大前沿实验室、有早期模型权限的人</b>因为内部权限，比别人先证明定理、先做分子。</div></div>
+</div>
+<p class="figcap">分组和描述来自作者。作者问：2 年后？5 年后？前两组会合并成一组。</p></div></section><section id="s5"><div class="sh"><span class="sn">05</span><span class="sk">企业</span></div><h2>为 agent 时代重做公司</h2><div class="bd"><p>作者拿工业革命作比：电力普及后，生产线要围绕电线重新布置。他认为企业里正在发生同样的变化，只是新的电线是 AI。</p><p>他说，随着 agent 蜂群进入主流，我们会从「聪明的聊天机器人实习生」，变成可以随时开关的虚拟 agent 部门。这会影响组织结构和规模。</p></div><div class="fig"><div class="cmp">
+<div class="col"><div class="ch">工业革命<span>作者的类比</span></div><ul><li>煤、蒸汽，后来是电</li><li>电力普及后，生产线要围绕电线重排</li></ul></div>
+<div class="col on"><div class="ch">现在的企业<span>作者的判断</span></div><ul><li>新的「电线」是 AI</li><li>流程、团队还没为 agent 时代改过</li></ul></div>
+</div>
+<div class="qs"><div class="qh">作者留下的问题</div><ul><li>AI agent 时代，什么样的组织设计是对的？</li><li>团队更小、分得更细，但要有办法让信息流通。</li><li>从路线图转向 evals（评测）？</li></ul></div></div></section><section id="s6"><div class="sh"><span class="sn">06</span><span class="sk">蜂群</span></div><h2>从实习生，到同事，再到一群 agent</h2><div class="bd"><p>作者说，今年最大的转变之一，是从单个 agent、或者需要自己搭协调，转向默认的 agent 蜂群。实验室已经在经历这个转变。</p><p>他接着吐槽命名：「swarm」听起来像一群不受控制的马蜂。他说 AI 圈总是错过公关机会，建议换成「团队」「部门」这类词。</p></div><div class="fig"><div class="flow">
+<div class="fb"><span>过去 4 年</span><b>爱聊天、会出错的<br>实习生</b></div>
+<div class="fx">→</div>
+<div class="fb"><span>之后</span><b>一起干活的<br>同事</b></div>
+<div class="fx">→</div>
+<div class="fb on"><span>现在转向</span><b>一组 agent<br>协同完成任务</b></div>
+</div>
+<div class="bignum"><div class="n">约 10,000</div><div class="d">作者说，OpenAI 在 Navier–Stokes 问题上有约 10,000 个 agent 并行工作。<span class="uv">未核实</span></div></div></div></section><section id="s7"><div class="sh"><span class="sn">07</span><span class="sk">网络安全</span></div><h2>补上 30 多年的安全债</h2><div class="bd"><p>作者说，过去 30 多年写了大量代码，安全常常是后加的。以前的威胁从脚本小子、钓鱼，到国家级行为者。</p><p>他认为，agent 蜂群会加速这件事，防御最终也需要类似的蜂群。他也提醒，风险是真实的，但反对进步的运动和媒体可能会夸大某些事件，试图阻止或限制 AI 进步。</p></div><div class="fig"><div class="cmp">
+<div class="col"><div class="ch">几年前<span>国家级</span></div><p>国家级行为者，动用先进工具、黑市零日漏洞和大团队。</p></div>
+<div class="col on"><div class="ch">现在<span>个人</span></div><p>作者说，有了最新的大模型，每个个人都拥有几年前国家级才有的网络攻击能力。</p></div>
+</div>
+<div class="bignum"><div class="n">30+ 年</div><div class="d">作者说，过去 30 多年写了大量代码，安全一直不是重点，欠下了巨大的技术债。</div></div>
+<p class="figcap">作者预测：2027 年网络攻击、防御收入和媒体讨论都会加速，可能出现第一家大型的 AI 原生网络安全公司。</p></div></section><section id="s8"><div class="sh"><span class="sn">08</span><span class="sk">S 曲线</span></div><h2>突然之间，什么都能用了</h2><div class="bd"><p>作者说，最近几周他反复听到「模型突然就能用了」，涉及的问题从生物到现实世界的建造。能力增长后，整个领域可能突然翻转，数学就是例子。</p><p>他预计 2027 年会有更多领域突然翻转，并说这会在 2027 年变成 10 倍，因为能力和弱 RSI 在加速。他还点名了科学（生物、物理、材料、机器人）和现实世界的建造（建筑、规划、流程管理）。</p></div><div class="fig"><svg viewBox="0 0 350 200" role="img" aria-label="多条 S 曲线叠加的示意">
+<g font-family="Helvetica Neue,Arial,Noto Sans CJK SC,sans-serif">
+<line x1="20" y1="10" x2="20" y2="176" class="lnk"/><line x1="20" y1="176" x2="344" y2="176" class="lnk"/>
+<path d="M20 170 C 50 170, 50 140, 80 140 S 110 140, 120 140" class="cv3"/>
+<path d="M110 140 C 140 140, 140 100, 175 100 S 210 100, 220 100" class="cv2"/>
+<path d="M210 100 C 240 100, 240 50, 275 50 S 310 50, 330 40" class="cv1"/>
+<text x="40" y="128" class="tm" font-size="12">一个市场</text>
+<text x="130" y="90" class="tm" font-size="12">下一个市场</text>
+<text x="240" y="34" class="tm" font-size="12">再下一个</text>
+<text x="24" y="194" class="tm" font-size="12">时间 →</text>
+</g></svg>
+<p class="figcap">示意：作者说，过去 5 年 AI 是按市场一条接一条叠起来的 S 曲线。曲线形状是我画的，没有数据。</p></div></section><section id="s9"><div class="sh"><span class="sn">09</span><span class="sk">RSI</span></div><h2>弱 RSI，和更强的形式</h2><div class="bd"><p>作者借用数学里定理有「弱」「强」形式的说法，认为现在有的是较弱形式的 RSI：递归自我改进，也就是每个模型越来越多地参与构建下一个模型。</p><p>对于失控式的强 RSI，他引用了 Ali Ghodsi 的框架。</p></div><div class="fig"><div class="rsi">
+<div class="rb"><div class="rk">现在</div><div class="rv">弱 RSI</div><p>每个模型越来越多地参与构建下一个模型。</p></div>
+<div class="ra">→</div>
+<div class="rb on"><div class="rk">更强的形式</div><div class="rv">强 RSI</div><p>作者引用 Ali Ghodsi 的框架，列了四个条件。</p></div>
+</div>
+<ol class="four"><li>训练更小模型所需的算力规模</li><li>每个模型的构建时间更快</li><li>每一版模型的准确度、能力更好</li><li>能一次又一次地递归下去</li></ol>
+<p class="figcap">四条是作者转述的框架，原文措辞比较简略，这里按字面翻译。</p></div></section><section id="s10"><div class="sh"><span class="sn">10</span><span class="sk">大汇合</span></div><h2>许多公司正走向同一个目标</h2><div class="bd"><p>作者说，一批公司都在奔向同一个奖品，却没有意识到。代码、网络安全和知识工作之间的界线在哪里？搜索、消费级 agent、信息网站和电商之间呢？</p></div><div class="fig"><div class="conv">
+<div class="cf"><span>代码</span><span>网络安全</span><span>知识工作</span></div>
+<div class="ca">↘ ↓ ↙</div>
+<div class="ct">边界变模糊</div>
+<div class="cf"><span>搜索</span><span>消费级 agent</span><span>信息网站</span><span>电商</span></div>
+<div class="ca">↘ ↓ ↓ ↙</div>
+<div class="ct">边界变模糊</div>
+</div>
+<p class="figcap">作者说，2 到 3 年后，许多看起来不相关的公司会在消费和企业的核心领域相撞。边界会模糊，公司会合并，很多会倒下。</p></div></section><section id="s11"><div class="sh"><span class="sn">11</span><span class="sk">生物</span></div><h2>生物制药：垂直整合，也有阻力</h2><div class="bd"><p>作者认为，10 年后世界上最大的生物制药公司会是 AI 垂直整合的公司，发现的速度是传统药企难以想象的。</p><p>他也说，这个行业因为监管和临床试验的保守，比企业或消费软件更难被快速颠覆。</p></div><div class="fig"><div class="bio">
+<div class="bb"><b>10 年后</b><p>作者预测，世界上最大的生物制药公司会是 AI 垂直整合的公司，从选分子到生成 IND（新药临床试验申请）都在计算机里完成。</p></div>
+<div class="bb"><b>拖慢的力量</b><p>作者说，这个行业有监管带来的利益格局和减速，会让老牌公司有喘息空间。</p></div>
+<div class="bb"><b>另一条路</b><p>作者说，监管限制了人们想要的进展，高级生物黑客会兴起；负面的一面是生物安全。</p></div>
+</div></div></section><section id="s12"><div class="sh"><span class="sn">12</span><span class="sk">其他</span></div><h2>其余的短观点</h2><div class="bd"><p>原文还有几节比较短，作者自己也说因为时间和睡眠不够，有些地方写得稀疏。这里按原文压缩列出。</p></div><div class="fig"><div class="misc"><div><b>创业</b><p>市场这么开放，能力这么新，创业公司应该很快有快速增长。如果没有，就早点放弃，换下一件事。</p></div><div><b>硬件</b><p>写一个内核从一年变成几天，芯片会更容易和软件、固件互换。软硬件协同设计会越来越常见。</p></div><div><b>透明度</b><p>作者说，世界会越来越透明，找个人的信息会更容易。保护隐私会更难，也更重要。</p></div><div><b>物理</b><p>作者说，他很期待看 AI 在物理各领域会做什么。</p></div><div><b>AI 的品味</b><p>AI 会越来越多地替人选工具、选目的地。作者分了三类：按人觉得容易的、按对人好但对 AI 容易的、按 agent 为别的 agent 做出来的。</p></div><div><b>开源与开放权重</b><p>作者说，开源和开放权重模型仍比前沿落后大约 2 到 3 个季度，但对创业公司和新部署很关键。</p></div><div><b>各国怎么参与</b><p>国家是只用 AI，还是也生产 AI 所需的东西？作者举例：能源便宜的国家更适合放数据中心。</p></div><div><b>AI 对冲基金</b><p>作者说：正在出现。用 AI 交易最多的，可能是 Jane Street 这类现有机构。</p></div></div></div></section>
+<section class="mine" id="mine">
+<span class="tag">我的整理 · 以下是解读，不是原文</span>
+<h2>三件值得想的事</h2>
+<ol>
+<li><b>「理解差距」怎么量？</b>作者给了实验室领先湾区 6 个月、领先世界其他地方更多这样的说法，但没有说怎么衡量。这是他的判断。</li>
+<li><b>线性公司拿到指数估值，怎么分辨？</b>作者说这会让市场变坏，并说现在正在大量发生，但没有点名是哪些公司。</li>
+<li><b>99% 和 1% 什么时候合并？</b>作者自己写的是「2 年后？5 年后？」，没有给答案。合并的方式，他说是线性的机构和个人没法跟指数型的竞争。</li>
+</ol>
+</section>
+<footer>
+<p>来源：<a href="https://x.com/eladgil/status/2133665154470683001" target="_blank" rel="noopener noreferrer">Elad Gil 在 X 上的长文《AI 10X acceleration in 2027》</a>。原文附带 12 张图和 1 张封面，本页没有使用，图中的数字也没有引用。</p>
+<p>页面里的观点和预测都是作者的，作者自己也说「很多可能是错的」。数字（6 个月、1 年以上、约 10,000 个 agent、30+ 年、2 到 3 个季度等）都是原文所述，未核实。</p>
+<p>「示意」标注的图是我画的，只表示形状或顺序，没有数据。分节和标题是我的整理。</p>
+</footer>
+</main></body></html>

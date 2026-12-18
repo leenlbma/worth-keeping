@@ -15,6 +15,8 @@
   「看十年」2026 公开课精编：AI 刚进入第二阶段，"浏览器"还没出现。智能商业、AI 原生、智能复利、创智组织、战略生成，配示意图。
 
 ### 文章
+- [Elad Gil：2027 年，AI 的 10 倍加速（可视化解读）](eladgil-2027-ai-10x/)（2026-12-18）  
+  Elad Gil（@eladgil）X 长文《AI 10X acceleration in 2027》（[原文](https://x.com/eladgil/status/2133665154470683001)）可视化精读：12 节拆解奇点坡道、能力指数与落地线性、Agent 组织重做、安全债、弱 RSI 与生物制药等核心判断。
 - [Eian：100 个提升审美的设计网站](design-sites-100/)（2026-11-14）  
   Eian（@EianLu）X 长文《100 个提升审美的设计网站大赏》整理摘编：9 类 100 个站点，附四个使用办法。[原文](https://x.com/EianLu/status/2121219503988113557)。
 - [OpenAI 怎么保护常驻智能体：OpenClaw 安全精读](openclaw-security/)（2026-11-14）  
