@@ -15,6 +15,8 @@
   「看十年」2026 公开课精编：AI 刚进入第二阶段，"浏览器"还没出现。智能商业、AI 原生、智能复利、创智组织、战略生成，配示意图。
 
 ### 文章
+- [Benjamin Chan：2027 年从零打造个人品牌（可视化解读）](benchan-2027-visual/)（2026-12-20）  
+  Benjamin Chan（@ItsMeBenChan）X 长文《How to Grow a Personal Brand From Zero in 2027 (Full Playbook)》（[原文](https://x.com/itsmebenchan/status/2133178904970183038)）黑白瑞士网格风可视化精读，保留封面与全部 8 张原文配图。
 - [Elad Gil：2027 年，AI 的 10 倍加速（可视化解读）](eladgil-2027-ai-10x/)（2026-12-18）  
   Elad Gil（@eladgil）X 长文《AI 10X acceleration in 2027》（[原文](https://x.com/eladgil/status/2133665154470683001)）可视化精读：12 节拆解奇点坡道、能力指数与落地线性、Agent 组织重做、安全债、弱 RSI 与生物制药等核心判断，保留全部 12 张原文配图。
 - [Eian：100 个提升审美的设计网站](design-sites-100/)（2026-11-14）  
@@ -31,6 +33,8 @@
   21 个公开案例复盘 AI 在存量代码迁移里的实际效果，附 10 张数据图。
 
 ### 译文
+- [Benjamin Chan：2027 年从零打造个人品牌完整指南（全文翻译）](benchan-2027-zh/)（2026-12-20）  
+  Benjamin Chan（@ItsMeBenChan）X 长文《How to Grow a Personal Brand From Zero in 2027 (Full Playbook)》（[原文](https://x.com/itsmebenchan/status/2133178904970183038)）中文全文翻译，保留封面与全部 8 张原文配图。
 - [Sam Altman × a16z：我们正站在奇点前夜（全文中文）](altman-a16z-zh/)（2026-12-15）  
   The a16z Show 访谈（2026-12-06，[原节目](https://a16z.com/podcast/openai-ceo-on-where-ai-takes-us-next/)），Ben Horowitz、Erik Torenberg 对谈 Sam Altman，中文全文翻译。
 - [【译】好的写作，用不用 agent 都行](addy-good-writing-zh/)（2026-12-08）  
