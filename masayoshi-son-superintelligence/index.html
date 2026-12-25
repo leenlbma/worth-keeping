@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="孙正义做客 NBIM《In Good Company》（2026-12-23）：超级智能、OpenAI 押注与 2040 经济账。五大核心判断可视化解读。">
+<title>孙正义专访核心观点可视化｜In Good Company (2026.12.23)</title>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8ba58f50-24d2-4d61-a09c-1aa3558a4ade"></script>
+<style>
+  :root {
+    --bg: #101012;
+    --surface: #17171a;
+    --surface-2: #1f1f24;
+    --border: #2a2a31;
+    --text: #efefe9;
+    --muted: #9898a2;
+    --dim: #686872;
+    --red: #e53935;
+    --red-bright: #ff4d48;
+    --red-soft: rgba(229, 57, 53, 0.14);
+    --red-border: rgba(229, 57, 53, 0.45);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Helvetica Neue", sans-serif;
+    line-height: 1.65;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 18px 72px;
+  }
+  /* Hero */
+  .hero {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 28px;
+    margin-bottom: 28px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--red-bright);
+    margin-bottom: 12px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--red);
+  }
+  h1 {
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 14.5px;
+    max-width: 680px;
+    margin-bottom: 22px;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    font-size: 12.5px;
+    color: var(--dim);
+  }
+  .meta-row a {
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--red);
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .kpi.accent {
+    border-color: var(--red-border);
+    background: linear-gradient(180deg, rgba(229,57,53,0.10) 0%, var(--surface) 100%);
+  }
+  .kpi-num {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+  .kpi.accent .kpi-num { color: var(--red-bright); }
+  .kpi-label {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  /* Section Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .card-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--red-bright);
+    margin-bottom: 4px;
+  }
+  h2 {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .tag {
+    font-size: 11px;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  /* Two-column helper */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .box.red-box {
+    border-color: var(--red-border);
+    background: var(--red-soft);
+  }
+  .box-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--muted);
+    flex-shrink: 0;
+  }
+  .dot.red { background: var(--red-bright); }
+  .box p, .box li {
+    font-size: 13.5px;
+    color: #d2d2d8;
+    line-height: 1.65;
+  }
+  .box ul {
+    padding-left: 16px;
+  }
+  .box li { margin-bottom: 5px; }
+
+  /* Quote */
+  .quote {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-left: 3px solid var(--red);
+    background: rgba(255,255,255,0.02);
+    border-radius: 0 8px 8px 0;
+    font-size: 14px;
+    color: #dfdfe5;
+  }
+  .quote small {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* SVG container */
+  .viz-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 8px 0 14px;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Split bar */
+  .split-bar {
+    display: flex;
+    height: 36px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin: 14px 0 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .split-left {
+    width: 50%;
+    background: #2b2b33;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px;
+  }
+  .split-right {
+    width: 50%;
+    background: var(--red);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px;
+  }
+
+  /* Stack layers */
+  .stack {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .layer {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    position: relative;
+  }
+  .layer.key {
+    border-color: var(--red-border);
+  }
+  .layer-step {
+    font-size: 11px;
+    color: var(--red-bright);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .layer-name {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .layer-desc {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* Comparison Table */
+  .cmp-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 13.5px;
+  }
+  .cmp-table th, .cmp-table td {
+    text-align: left;
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .cmp-table th {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+    background: var(--surface-2);
+  }
+  .cmp-table td:first-child {
+    color: var(--muted);
+    white-space: nowrap;
+    width: 96px;
+  }
+  .cmp-table td.hl {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* Zebra bar */
+  .zebra-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    margin: 12px 0 14px;
+  }
+  .z-cell {
+    padding: 10px 8px;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 12px;
+    border: 1px solid var(--border);
+  }
+  .z-cell.done {
+    background: var(--text);
+    color: #111;
+    font-weight: 600;
+  }
+  .z-cell.now {
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
+    font-weight: 600;
+  }
+  .z-cell.next {
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+
+  /* Closing */
+  .closing {
+    background: linear-gradient(135deg, #1b1718 0%, #151518 100%);
+    border: 1px solid var(--red-border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 24px;
+  }
+  .closing h2 {
+    margin-bottom: 12px;
+  }
+  .advice-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .advice-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+  }
+  .advice-item strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+  .advice-item span {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  footer {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--dim);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  footer a {
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--red);
+  }
+  #wk-back {
+    position: fixed;
+    left: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 99999;
+    font: 13px/1 -apple-system, "PingFang SC", "Noto Sans SC", sans-serif;
+    padding: 9px 13px;
+    border-radius: 99px;
+    background: rgba(16, 16, 18, 0.88);
+    color: var(--red-bright);
+    border: 1px solid var(--red-border);
+    text-decoration: none;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  @media (max-width: 720px) {
+    h1 { font-size: 24px; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .grid-2 { grid-template-columns: 1fr; }
+    .stack { grid-template-columns: repeat(2, 1fr); }
+    .zebra-grid { grid-template-columns: repeat(3, 1fr); }
+    .advice-row { grid-template-columns: 1fr; }
+    .card { padding: 18px 16px; }
+    .cmp-table td:first-child { width: auto; }
+  }
+  @media (max-width: 440px) {
+    .stack { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="eyebrow">In Good Company · 2026-12-23 · 核心观点图解</div>
+    <h1>孙正义谈超级智能、OpenAI 押注与 2040 经济账</h1>
+    <p class="subtitle">挪威主权财富基金（NBIM）CEO Nicolai Tangen 对软银创始人孙正义的 30 分钟专访。以下基于英文原声文字稿提炼五大核心判断。</p>
+    <div class="meta-row">
+      <span>受访：Masayoshi Son（孙正义）</span>
+      <span>主持：Nicolai Tangen</span>
+      <span>原片：<a href="https://www.youtube.com/watch?v=cfiaTM2QP78" target="_blank" rel="noopener">YouTube 完整视频</a></span>
+    </div>
+  </header>
+
+  <!-- KPI STRIP -->
+  <div class="kpi-grid">
+    <div class="kpi accent">
+      <div class="kpi-num">20%</div>
+      <div class="kpi-label">预估 2040 年超级智能与机器人替代的全球 GDP 比例</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num">$46T</div>
+      <div class="kpi-label">2040 年年产值（较当前不足 1 万亿美元增长 50 倍）</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num">$25T</div>
+      <div class="kpi-label">按约 50% 利润率测算的每年经常性利润</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num">2 / 3</div>
+      <div class="kpi-label">软银当前资产集中在 OpenAI 与 ARM 的大致占比</div>
+    </div>
+  </div>
+
+  <!-- 01: INVESTMENT PHILOSOPHY & OPENAI -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-num">01 · 投资哲学与 OPENAI</div>
+        <h2>赛马投资法：先押对大方向，再押多匹同向奔跑的马</h2>
+      </div>
+      <span class="tag">风险与押注逻辑</span>
+    </div>
+
+    <div class="viz-wrap">
+      <svg viewBox="0 0 880 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="赛道与赛马投资逻辑示意图">
+        <!-- Wrong sector -->
+        <rect x="8" y="14" width="380" height="162" rx="10" fill="#1e1e23" stroke="#32323a"/>
+        <text x="28" y="42" fill="#9898a2" font-size="13" font-weight="600">情形 A：选错行业 / 主题（Wrong Sector）</text>
+        <line x1="28" y1="92" x2="260" y2="128" stroke="#686872" stroke-width="2.5" stroke-dasharray="5 5"/>
+        <circle cx="95" cy="102" r="5" fill="#686872"/>
+        <circle cx="165" cy="113" r="5" fill="#686872"/>
+        <circle cx="235" cy="124" r="5" fill="#686872"/>
+        <rect x="274" y="106" width="96" height="36" rx="6" fill="#2a2a31"/>
+        <text x="322" y="129" fill="#b4b4be" font-size="12.5" font-weight="600" text-anchor="middle">全盘皆惨</text>
+        <text x="28" y="158" fill="#888892" font-size="12">无论挑哪匹马，大概率结局都很惨（miserable）</text>
+
+        <!-- Arrow between -->
+        <text x="415" y="100" fill="#686872" font-size="14" font-weight="700" text-anchor="middle">VS</text>
+
+        <!-- Right sector -->
+        <rect x="442" y="14" width="430" height="162" rx="10" fill="#1d1819" stroke="#e53935" stroke-opacity="0.55"/>
+        <text x="462" y="42" fill="#ff4d48" font-size="13" font-weight="600">情形 B：选对高增长赛道（AI / 超级智能）</text>
+        <!-- Multiple horses running up -->
+        <path d="M462 126 Q570 112 718 60" fill="none" stroke="#e53935" stroke-width="3"/>
+        <path d="M462 132 Q575 124 718 92" fill="none" stroke="#efefe9" stroke-width="2" stroke-opacity="0.7"/>
+        <path d="M462 138 Q560 142 640 148" fill="none" stroke="#686872" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <circle cx="718" cy="60" r="6" fill="#ff4d48"/>
+        <text x="732" y="64" fill="#efefe9" font-size="12.5" font-weight="600">OpenAI（全球前二）</text>
+        <circle cx="718" cy="92" r="5" fill="#d2d2d8"/>
+        <text x="732" y="96" fill="#b4b4be" font-size="12">ARM / 算力 / 机器人</text>
+        <text x="648" y="136" fill="#7c7c86" font-size="11.5">个别看走眼的马</text>
+        <text x="462" y="160" fill="#c8c8d0" font-size="12">少数超级赢家即可覆盖全部风险，一起跑赢大周期</text>
+      </svg>
+    </div>
+
+    <div class="grid-2">
+      <div class="box">
+        <div class="box-title"><span class="dot"></span>对「收益与梦想成正比」的回应</div>
+        <p>主持人引用孙正义的旧话追问财务风险。孙正义表示，自己投的是大主题和行业本身，可以接受偶尔挑错一两匹马，但绝不能选错大方向。</p>
+      </div>
+      <div class="box red-box">
+        <div class="box-title"><span class="dot red"></span>对 OpenAI 的真实把握</div>
+        <p>他没有说百分百确定，直言「谁也说不准」，但指出 OpenAI 持续创新，至少稳居全球前二的前沿模型公司之列，站在这个梯队里本身就很难得。</p>
+      </div>
+    </div>
+
+    <div class="quote">
+      「如果我选错了主题、选错了赛道，下场会非常惨。但只要身处一个确定会持续增长的正确赛道里，就算挑错了几匹马也没关系，只要它们朝同一个方向跑，总有几匹会取得巨大成功。」
+      <small>— 孙正义回应财务风险与 OpenAI 押注</small>
+    </div>
+  </section>
+
+  <!-- 02: 2040 ECONOMICS -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-num">02 · 2040 经济账</div>
+        <h2>AI 基础设施能不能回本？14 年 50 倍的长期算账</h2>
+      </div>
+      <span class="tag">宏观测算</span>
+    </div>
+
+    <div class="viz-wrap">
+      <svg viewBox="0 0 880 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2026与2040年超级智能市场规模对比图">
+        <!-- Baseline -->
+        <line x1="40" y1="145" x2="840" y2="145" stroke="#2e2e36" stroke-width="1.5"/>
+
+        <!-- 2026 bar -->
+        <rect x="90" y="138" width="110" height="7" rx="2" fill="#686872"/>
+        <text x="145" y="128" fill="#b4b4be" font-size="14" font-weight="700" text-anchor="middle">&lt; $1T</text>
+        <text x="145" y="168" fill="#9898a2" font-size="12.5" text-anchor="middle">2026 年（当前）</text>
+
+        <!-- Growth curve arrow -->
+        <path d="M225 134 C320 132, 370 55, 465 44" fill="none" stroke="#e53935" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <polygon points="465,38 478,44 465,50" fill="#e53935"/>
+        <rect x="302" y="56" width="108" height="28" rx="14" fill="rgba(229,57,53,0.18)" stroke="#e53935"/>
+        <text x="356" y="75" fill="#ff4d48" font-size="12.5" font-weight="700" text-anchor="middle">14 年 × 50 倍</text>
+
+        <!-- 2040 Revenue bar -->
+        <rect x="505" y="28" width="130" height="117" rx="6" fill="#2b2b34" stroke="#454552"/>
+        <text x="570" y="20" fill="#efefe9" font-size="16" font-weight="700" text-anchor="middle">$46T / 年</text>
+        <text x="570" y="88" fill="#d2d2d8" font-size="12.5" text-anchor="middle">年产值规模</text>
+        <text x="570" y="106" fill="#9898a2" font-size="11.5" text-anchor="middle">全球 GDP 的 20%</text>
+        <text x="570" y="168" fill="#efefe9" font-size="12.5" font-weight="600" text-anchor="middle">2040 年产值</text>
+
+        <!-- 2040 Profit bar -->
+        <rect x="675" y="82" width="130" height="63" rx="6" fill="#e53935"/>
+        <text x="740" y="73" fill="#ff4d48" font-size="16" font-weight="700" text-anchor="middle">~$25T / 年</text>
+        <text x="740" y="112" fill="#fff" font-size="12.5" font-weight="600" text-anchor="middle">经常性利润</text>
+        <text x="740" y="129" fill="rgba(255,255,255,0.85)" font-size="11" text-anchor="middle">约 50% 利润率</text>
+        <text x="740" y="168" fill="#ff4d48" font-size="12.5" font-weight="600" text-anchor="middle">2040 年利润</text>
+      </svg>
+    </div>
+
+    <div style="font-size:13px; color:var(--muted); margin-top:4px;">20% 全球 GDP 替代结构拆分：</div>
+    <div class="split-bar">
+      <div class="split-left">约 50% · 白领脑力工作替代</div>
+      <div class="split-right">约 50% · 蓝领与具身机器人（物流/制造/医药）</div>
+    </div>
+    <p style="font-size:13.5px; color:var(--muted);">他判断，芯片和数据中心的资本开支相比每年 46 万亿美元的产值要小得多；而且部分 AI 公司最快明年就会开始大规模盈利。</p>
+  </section>
+
+  <!-- 03: SOFTBANK STACK & CPU SHIFT -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-num">03 · 软银全栈布局</div>
+        <h2>AI 进入下半场：从 GPU 转向 CPU，ARM 与 OpenAI 协同</h2>
+      </div>
+      <span class="tag">技术栈与机器人</span>
+    </div>
+
+    <div class="stack">
+      <div class="layer key">
+        <div class="layer-step">LAYER 01 · 算力芯片</div>
+        <div class="layer-name">ARM（CPU）</div>
+        <div class="layer-desc">上半场聊天与图像靠 GPU，下半场进入 Agentic AI（智能体），主计算引擎转向 CPU。ARM 正从纯架构授权商转向自研芯片供应。</div>
+      </div>
+      <div class="layer key">
+        <div class="layer-step">LAYER 02 · 大脑</div>
+        <div class="layer-name">OpenAI</div>
+        <div class="layer-desc">提供最核心的前沿大模型能力，与 ARM 合计占软银约三分之二资产仓位。</div>
+      </div>
+      <div class="layer">
+        <div class="layer-step">LAYER 03 · 底座</div>
+        <div class="layer-name">电力 + 数据中心</div>
+        <div class="layer-desc">为超大规模算力与模型推理提供能源与机房基础设施支撑。</div>
+      </div>
+      <div class="layer">
+        <div class="layer-step">LAYER 04 · 终端落地</div>
+        <div class="layer-name">具身机器人</div>
+        <div class="layer-desc">让超级智能进入物理世界。硬件相对好解，真正分胜负的是装进去的大脑智能。</div>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-title"><span class="dot red"></span>中美机器人市场判断：彻底割裂为两个独立阵营</div>
+      <p>孙正义认可中国在零部件供应链和国家战略上的强劲实力，但明确指出出于国家安全考虑，中国机器人进不去欧美市场，美国机器人也进不去中国市场。全球会分成两个互不交叉的池子，最终跑出来的会是少数美国公司（包括软银阵营）和一批中国公司。</p>
+    </div>
+  </section>
+
+  <!-- 04: 2000 DOT-COM VS 2026 AI -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-num">04 · 周期对照</div>
+        <h2>股价腰斩像 2000 年科网泡沫，但基本面完全不同</h2>
+      </div>
+      <span class="tag">泡沫与情绪</span>
+    </div>
+
+    <div class="viz-wrap">
+      <svg viewBox="0 0 880 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="金融情绪波动与技术使用量单向增长对比图">
+        <!-- Axes -->
+        <line x1="48" y1="142" x2="835" y2="142" stroke="#2f2f38" stroke-width="1.5"/>
+        <line x1="48" y1="20" x2="48" y2="142" stroke="#2f2f38" stroke-width="1.5"/>
+
+        <!-- Exponential usage curve (white/solid) -->
+        <path d="M58 136 C240 132, 460 116, 620 76 C710 53, 775 34, 825 22" fill="none" stroke="#efefe9" stroke-width="3"/>
+        <circle cx="825" cy="22" r="4.5" fill="#efefe9"/>
+        <text x="825" y="14" fill="#efefe9" font-size="12.5" font-weight="600" text-anchor="end">技术基本面：流量 / 用户 / Token 消耗量（单向指数上涨）</text>
+
+        <!-- Volatile investor sentiment curve (red/dashed) -->
+        <path d="M58 130 C160 65, 240 42, 310 56 C380 70, 420 124, 495 118 C570 112, 630 58, 705 70 C760 78, 795 45, 825 48" fill="none" stroke="#e53935" stroke-width="2.5" stroke-dasharray="6 5"/>
+        <circle cx="495" cy="118" r="5" fill="#e53935"/>
+        <text x="495" y="136" fill="#ff4d48" font-size="11.5" font-weight="600" text-anchor="middle">当下：情绪回调（第 4 年）</text>
+        <text x="115" y="42" fill="#ff4d48" font-size="12" font-weight="600">金融投资人情绪（过热 / 过度恐慌）</text>
+
+        <text x="820" y="162" fill="#7a7a84" font-size="11.5" text-anchor="end">时间轴</text>
+      </svg>
+    </div>
+
+    <table class="cmp-table">
+      <thead>
+        <tr>
+          <th>对比维度</th>
+          <th>2000 年互联网泡沫</th>
+          <th>2026 年 AI 回调</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>所处节点</td>
+          <td>Netscape / 雅虎诞生第 5 年，过度兴奋后出现失望</td>
+          <td class="hl">ChatGPT 问世第 4 年，情绪回撤后将迎来更大爆发</td>
+        </tr>
+        <tr>
+          <td>盈利状况</td>
+          <td>几乎全行业不赚钱，市盈率无穷大</td>
+          <td class="hl">芯片、零部件和电力公司已经盈利；模型商一旦跨过盈亏平衡点将成为最大赢家</td>
+        </tr>
+        <tr>
+          <td>软银角色</td>
+          <td>当时高呼「最佳买点」但手里没钱</td>
+          <td class="hl">自称「产业人 + 金融人」混合体，对技术的信念如宗教般不动摇</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 05: SUPERINTELLIGENCE & OPEN-WEIGHT RISK -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-num">05 · 能力演进与治理</div>
+        <h2>交叉点已至「斑马式」突破，痛批开源权重模型无人担责</h2>
+      </div>
+      <span class="tag">进度与监管</span>
+    </div>
+
+    <div style="font-size:13px; color:var(--muted);">孙正义把当前 AI 能力比作「斑马」——不同学科黑白相间，很快会全面超越普通人：</div>
+    <div class="zebra-grid">
+      <div class="z-cell done">高难数学</div>
+      <div class="z-cell done">代码 / 逻辑</div>
+      <div class="z-cell now">交叉点（今明两年）</div>
+      <div class="z-cell next">复杂跨学科</div>
+      <div class="z-cell next">物理世界操作</div>
+      <div class="z-cell next">全学科领先</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="box">
+        <div class="box-title"><span class="dot"></span>闭源模型（Closed Model）</div>
+        <ul>
+          <li>开发者主体明确，要对品牌和事故负责</li>
+          <li>出于责任和声誉约束，安全管控更谨慎</li>
+        </ul>
+      </div>
+      <div class="box red-box">
+        <div class="box-title"><span class="dot red"></span>开源 / 开放权重模型（Open-Weight）</div>
+        <ul>
+          <li>多人混合迭代，出事时推托「我只是造了个工具」</li>
+          <li>可能被恶意利用或演化为失控的「野生智能体」（Wild Agent）</li>
+          <li>主张 G20 国家领导人联合介入并立法监管</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="closing">
+    <div class="card-num">06 · 尾声与寄语</div>
+    <h2>给年轻人的建议：别与超级智能对抗</h2>
+    <p style="font-size:14px; color:#cfcfe0;">孙正义认为人类不会与超级智能互相厮杀，它们会像人类社会演化出法律与道德那样，学会遵守规则并成为人类的伙伴与老师。</p>
+    <div class="advice-row">
+      <div class="advice-item">
+        <strong>敢于做大梦</strong>
+        <span>收益与梦想成正比，不要自我设限。</span>
+      </div>
+      <div class="advice-item">
+        <strong>保持强烈热情</strong>
+        <span>遇到挫折和失误没有捷径，唯有继续干下去、从错误里进化。</span>
+      </div>
+      <div class="advice-item">
+        <strong>「倾听原力」</strong>
+        <span>借《星球大战》尤达的话：别对抗超级智能，亲自去感受它、使用它。</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>整理自《In Good Company》2026-12-23 英文原声文字稿</span>
+    <span>所有数据与观点均忠实于受访者原话</span>
+    <span><a href="../">← 值得留下</a></span>
+  </footer>
+
+</div>
+<a id="wk-back" href="../">← 值得留下</a>
+</body>
+</html>

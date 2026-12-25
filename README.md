@@ -43,6 +43,8 @@
   原文作者 Sergii Makarevych（[X 原文](https://x.com/sermakarevich/status/2108942010123968804)），中文全文翻译。
 
 ### 播客
+- [孙正义：社会能否驾驭超级智能？（可视化解读）](masayoshi-son-superintelligence/)（2026-12-23）  
+  孙正义做客 NBIM《In Good Company》（2026-12-23，[视频](https://www.youtube.com/watch?v=cfiaTM2QP78)）的五大核心判断：赛马投资法、2040 年产值测算、ARM 与 OpenAI 全栈、泡沫对照、能力突破与开源权重风险。
 - [Sam Altman × a16z：6 个核心观点（可视化解读）](altman-a16z-visual/)（2026-12-15）  
   Sam Altman 做客 The a16z Show（2026-12-06，[视频](https://www.youtube.com/watch?v=oXqDllZfe5g)）的 6 个核心观点，配图解读。
 - [对话孙宇晨：年轻人如何抓住 AI 时代的机会？](sun-yuchen-ai-youth/)（2026-10-09）  
